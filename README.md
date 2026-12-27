@@ -77,7 +77,7 @@ Note: You can find your credentials in the admin: https://platform.apideck.com/c
 
 #### Step 4: Create a session and add connections
 
-You need to create a Vault session and add/configure at least one accounting connection. Use the button on the `/invalid-session` route to create a test session for a specific consumer (by passing the consumer ID). After creating a session you can click the integrations dropdown in the sidebar to select a connector. Make sure you have the Accounting connectors enabled in the admin: https://platform.apideck.com/configuration/accounting.
+You need to create a Vault session and add/configure at least one accounting connection. Use the button on the `/invalid-session` route to create a test session. The server creates a random consumer ID for every visitor (see `src/lib/demo-consumer.ts`). In your own app, use the ID of the signed-in user, and never accept a consumer ID from the browser. After creating a session you can click the integrations dropdown in the sidebar to select a connector. Make sure you have the Accounting connectors enabled in the admin: https://platform.apideck.com/configuration/accounting.
 
 You should now be able to load and manage the customers and more from the connections you have configured.
 

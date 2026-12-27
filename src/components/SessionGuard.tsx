@@ -4,12 +4,7 @@ import { useSession } from '@/utils/useSession'
 import { Button, TextInput } from '@apideck/components'
 import { useState } from 'react'
 
-function generateRandomId() {
-  return 'test_consumer_' + Math.random().toString(36).substring(2, 10)
-}
-
 export default function SessionGuard() {
-  const [consumerId, setConsumerId] = useState('')
   const [userName, setUserName] = useState('Lebron James')
   const [email, setEmail] = useState('lebron@lakers.com')
   const [image, setImage] = useState(
@@ -30,7 +25,7 @@ export default function SessionGuard() {
             Create Session
           </h3>
           <p className="my-3 text-gray-500 dark:text-gray-400 pb-3 border-b border-gray-100 dark:border-gray-800">
-            Enter a consumer ID and create a new test session to get started.
+            Create a new test session to get started.
           </p>
           <div className="space-y-3 text-left">
             <div>
@@ -73,41 +68,15 @@ export default function SessionGuard() {
               />
             </div>
             <div>
-              <label
-                htmlFor="consumerId"
-                className="block text-sm font-medium leading-5 text-gray-700 dark:text-gray-300 mb-1"
-              >
-                Consumer ID*
-              </label>
-              <div className="flex space-x-3">
-                <TextInput
-                  onChange={(e) => setConsumerId(e.currentTarget.value)}
-                  value={consumerId}
-                  name="consumerId"
-                  autoFocus={true}
-                />
-                <Button
-                  onClick={() => setConsumerId(generateRandomId())}
-                  text="Generate ID"
-                  variant="secondary"
-                  className="whitespace-nowrap"
-                />
-              </div>
-            </div>
-            <div>
               <Button
-                onClick={() =>
-                  createSession({ consumerId, consumerMetadata: { userName, email, image } })
-                }
+                onClick={() => createSession({ consumerMetadata: { userName, email, image } })}
                 text="Create session"
                 className="whitespace-nowrap w-full"
                 isLoading={isLoading}
-                disabled={!consumerId}
               />
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-                *Provide a unique ID. Most of the time, this is an ID of your internal data model
-                that represents a user or account. For testing purposes, you can use a random
-                string.
+                The server creates a random consumer ID for you. In your own app, use the ID of the
+                signed-in user or account.
               </p>
             </div>
           </div>
