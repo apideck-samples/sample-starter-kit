@@ -1,10 +1,14 @@
+import {
+  DEMO_CONSUMER_COOKIE,
+  demoConsumerCookie,
+  getDemoConsumerId,
+  pickConsumerMetadata
+} from '@/lib/demo-consumer'
 import { Apideck } from '@apideck/unify'
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams
-  const consumerId =
-    searchParams.get('consumerId') || `demo-accounting-${Math.random()}-${new Date().toISOString()}`
+  const consumerId = getDemoConsumerId(request.cookies.get(DEMO_CONSUMER_COOKIE)?.value)
 
   try {
     const apideck = new Apideck({
@@ -13,11 +17,19 @@ export async function POST(request: NextRequest) {
       consumerId
     })
 
-    const body = await request.json()
-    const result = await apideck.vault.sessions.create({ session: body })
+    const body = await request.json().catch(() => ({}))
+    const result = await apideck.vault.sessions.create({
+      // The settings are fixed here. Do not pass the request body through.
+      session: {
+        settings: { sandboxMode: true },
+        consumerMetadata: pickConsumerMetadata(body?.consumerMetadata)
+      }
+    })
 
     if (result.createSessionResponse && result.createSessionResponse.data) {
-      return NextResponse.json(result.createSessionResponse)
+      return NextResponse.json(result.createSessionResponse, {
+        headers: { 'Set-Cookie': demoConsumerCookie(consumerId) }
+      })
     }
 
     return NextResponse.json(result)
